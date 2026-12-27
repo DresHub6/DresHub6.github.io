@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andre Ward | IT home lab portfolio</title>
+<meta name="description" content="Seven IT home lab projects: networking, help desk QA, asset management, security triage, Active Directory, Windows deployment and Azure.">
+<meta property="og:title" content="Andre Ward | IT home lab portfolio">
+<meta property="og:description" content="Seven IT home lab projects: networking, help desk QA, asset management, security triage, Active Directory, Windows deployment and Azure.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Cpath d='M8 11l6 5-6 5M17 22h8' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Andre Ward <span>/ IT home labs</span></a>
+<nav><a href="index.html#labs">Labs</a><a href="index.html#skills">Skills</a><a href="index.html#downloads">Downloads</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<p class="eyebrow">IT support, systems and security</p>
+<h1>Hands-on IT labs, with the mistakes and fixes left in.</h1>
+<p class="lede">I'm Andre Ward. These are seven home lab projects covering networking, help desk, Windows, security and cloud. Each one is written up with what broke, how I traced it and what I have not verified yet.</p>
+<p class="actions"><a class="btn" href="#labs">View the labs</a><a class="btn ghost" href="reports/Andre-Home-Labs.pdf">Full portfolio (PDF)</a></p>
+<ul class="stats"><li><strong>7</strong>written reports</li><li><strong>3</strong>live labs</li><li><strong>11</strong>bugs found, fixed and retested</li><li><strong>16/16</strong>firewall checks passing</li></ul>
+</section>
+<section id="labs">
+<h2>Labs</h2>
+<p class="legend"><span class="badge live">Live lab</span> ran on real software &nbsp; <span class="badge sample">Sample data</span> analysis of example records &nbsp; <span class="badge design">Design</span> planned and checked locally, not deployed</p>
+<div class="filters" role="group" aria-label="Filter labs"><button data-f="all" aria-pressed="true">All 7</button><button data-f="live" aria-pressed="false">Live (3)</button><button data-f="sample" aria-pressed="false">Sample data (1)</button><button data-f="design" aria-pressed="false">Design (3)</button></div>
+<ul class="cards">
+<li class="card" data-status="live">
+<span class="badge live">Live lab</span>
+<h3><a href="labs/network.html">Segmented home network</a></h3>
+<p>A closed port made a bad firewall rule look good. Starting a real listener exposed the gap; after the fix all 16 checks passed.</p>
+<p class="stat"><strong>16/16</strong> TCP policy checks passing</p>
+<ul class="chips"><li>Linux</li><li>nftables</li><li>Bash</li><li>VLAN design</li></ul>
+</li>
+<li class="card" data-status="live">
+<span class="badge live">Live lab</span>
+<h3><a href="labs/ticketdesk.html">TicketDesk QA</a></h3>
+<p>An off-by-one bug hid ticket 6. All 11 bugs were fixed and verified, with 38 of 38 tests passing in v1.2.</p>
+<p class="stat"><strong>38/38</strong> test runs passing in v1.2</p>
+<ul class="chips"><li>Python</li><li>Flask</li><li>SQLite</li><li>pytest</li></ul>
+</li>
+<li class="card" data-status="live">
+<span class="badge live">Live lab</span>
+<h3><a href="labs/asset-inventory.html">IT asset inventory</a></h3>
+<p>Snipe-IT silently skipped the hardware specs under "Notes". A fresh import with "Asset Notes" mapped automatically.</p>
+<p class="stat"><strong>6</strong> assets imported (1 collected, 5 sample)</p>
+<ul class="chips"><li>PowerShell</li><li>Ubuntu</li><li>Docker</li><li>Snipe-IT</li></ul>
+</li>
+<li class="card" data-status="sample">
+<span class="badge sample">Sample data</span>
+<h3><a href="labs/alert-triage.html">Security monitoring and alert triage</a></h3>
+<p>24 failed SSH logins produced 25 alerts. The extra one was the rule that correlated them.</p>
+<p class="stat"><strong>29</strong> sample alerts sorted into 4 cases</p>
+<ul class="chips"><li>Python</li><li>Wazuh alert format</li><li>MITRE ATT&amp;CK</li><li>Incident triage</li></ul>
+</li>
+<li class="card" data-status="design">
+<span class="badge design">Design</span>
+<h3><a href="labs/active-directory.html">Active Directory and user support</a></h3>
+<p>Removing one user from SG-Finance flipped exactly one of 52 modeled access checks from Allow to Deny.</p>
+<p class="stat"><strong>4</strong> practice help desk tickets</p>
+<ul class="chips"><li>Active Directory</li><li>Group Policy</li><li>DNS/DHCP</li><li>PowerShell</li></ul>
+</li>
+<li class="card" data-status="design">
+<span class="badge design">Design</span>
+<h3><a href="labs/windows-imaging.html">Windows 11 imaging and deployment</a></h3>
+<p>Four VMs would use all 16 GB of host RAM, so capture and restores are split into separate sessions.</p>
+<p class="stat"><strong>8 GB</strong> left for the host per restore, before overhead</p>
+<ul class="chips"><li>Hyper-V</li><li>WDS</li><li>WinPE</li><li>DISM</li></ul>
+</li>
+<li class="card" data-status="design">
+<span class="badge design">Design</span>
+<h3><a href="labs/azure.html">Azure VM and cost controls</a></h3>
+<p>Raising the forecast from $4.99 to $5.00 triggers a second alert while actual spend stays at $2.50.</p>
+<p class="stat"><strong>7</strong> resource requests tested against policy rules</p>
+<ul class="chips"><li>Azure design</li><li>Azure Policy rules</li><li>Cost budgets</li><li>Bastion</li></ul>
+</li>
+</ul>
+</section>
+<section id="skills">
+<h2>Skills, with where to check them</h2>
+<dl class="skills">
+<div class="skill"><dt>Networking and firewalls</dt><dd><span class="ev"><a href="labs/network.html">Segmented home network</a> <span class="badge sm live">Live lab</span></span></dd></div>
+<div class="skill"><dt>Scripting (PowerShell, Python, Bash)</dt><dd><span class="ev"><a href="labs/asset-inventory.html">IT asset inventory</a> <span class="badge sm live">Live lab</span></span><span class="ev"><a href="labs/ticketdesk.html">TicketDesk QA</a> <span class="badge sm live">Live lab</span></span><span class="ev"><a href="labs/network.html">Segmented home network</a> <span class="badge sm live">Live lab</span></span></dd></div>
+<div class="skill"><dt>Testing and troubleshooting</dt><dd><span class="ev"><a href="labs/ticketdesk.html">TicketDesk QA</a> <span class="badge sm live">Live lab</span></span><span class="ev"><a href="labs/network.html">Segmented home network</a> <span class="badge sm live">Live lab</span></span><span class="ev"><a href="labs/asset-inventory.html">IT asset inventory</a> <span class="badge sm live">Live lab</span></span></dd></div>
+<div class="skill"><dt>IT asset management</dt><dd><span class="ev"><a href="labs/asset-inventory.html">IT asset inventory</a> <span class="badge sm live">Live lab</span></span></dd></div>
+<div class="skill"><dt>Security</dt><dd><span class="ev"><a href="labs/alert-triage.html">Security monitoring and alert triage</a> <span class="badge sm sample">Sample data</span></span><span class="ev"><a href="labs/ticketdesk.html">TicketDesk QA</a> <span class="badge sm live">Live lab</span></span><span class="ev"><a href="labs/network.html">Segmented home network</a> <span class="badge sm live">Live lab</span></span></dd></div>
+<div class="skill"><dt>Windows administration and help desk</dt><dd><span class="ev"><a href="labs/active-directory.html">Active Directory and user support</a> <span class="badge sm design">Design</span></span><span class="ev"><a href="labs/windows-imaging.html">Windows 11 imaging and deployment</a> <span class="badge sm design">Design</span></span></dd></div>
+<div class="skill"><dt>Cloud and cost control</dt><dd><span class="ev"><a href="labs/azure.html">Azure VM and cost controls</a> <span class="badge sm design">Design</span></span></dd></div>
+</dl>
+</section>
+<section id="downloads">
+<h2>Downloads</h2>
+<ul>
+<li><a href="reports/Andre-Home-Labs.pdf">All seven reports in one PDF</a></li>
+<li><a href="files/Code/Lab-Snippets.md">Command and configuration snippets</a></li>
+<li><a href="files/Code/local_checks.py">local_checks.py</a>, which re-checks the figures for the Active Directory, imaging and Azure designs from these CSVs:
+ <a href="files/Offline%20checks/Directory-access-model.csv">directory access</a>,
+ <a href="files/Offline%20checks/Windows-VM-capacity.csv">VM capacity</a>,
+ <a href="files/Offline%20checks/Azure-budget-model.csv">budget</a>,
+ <a href="files/Offline%20checks/Azure-policy-model.csv">policy</a></li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">
+<p id="contact" class="contact"></p>
+<p>Lab work documented December 2026. All accounts, hosts and addresses shown are lab or sample data.</p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
