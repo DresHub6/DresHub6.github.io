@@ -1,0 +1,6 @@
+﻿Power-on scenario,VMs in use,VM RAM (GB),Host RAM left before overhead (GB),Provisioned disk capacity of all four VMs (GB)
+All four,"DEPLOY01, REF01, TARGET01, TARGET02",16,0,272
+Capture,"DEPLOY01, REF01",8,8,272
+First restore,"DEPLOY01, TARGET01",8,8,272
+Second restore,"DEPLOY01, TARGET02",8,8,272
+Two restores together,"DEPLOY01, TARGET01, TARGET02",12,4,272

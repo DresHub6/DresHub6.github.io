@@ -1,0 +1,8 @@
+﻿Sample spend (USD),Sample month-end estimate (USD),Half-budget condition,Full-budget condition,Forecast condition
+0.00,0.00,Below,Below,Below
+2.49,4.99,Below,Below,Below
+2.50,4.99,Met,Below,Below
+2.50,5.00,Met,Below,Met
+4.99,5.50,Met,Below,Met
+5.00,5.50,Met,Met,Met
+5.01,5.50,Met,Met,Met

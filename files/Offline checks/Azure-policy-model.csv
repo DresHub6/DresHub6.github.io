@@ -1,0 +1,8 @@
+﻿Test SKU,Sample region,Owner tag,Local rule result,Failed rules
+Standard_B1s,eastus2,andre,Allowed,
+Standard_D2s_v5,eastus2,andre,Denied,Size
+Standard_B1s,eastus2,,Denied,Owner missing
+Standard_B1s,westus2,andre,Denied,Location
+Standard_D2s_v5,westus2,,Denied,"Size, Location, Owner missing"
+Standard_B2pts_v2,eastus2,andre,Allowed,
+Standard_B2ats_v2,eastus2,andre,Allowed,
