@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 11 imaging and deployment | Andre Ward's IT home labs</title>
+<meta name="description" content="Four VMs would use all 16 GB of host RAM, so capture and restores are split into separate sessions.">
+<meta property="og:title" content="Windows 11 imaging and deployment | Andre Ward's IT home labs">
+<meta property="og:description" content="Four VMs would use all 16 GB of host RAM, so capture and restores are split into separate sessions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Cpath d='M8 11l6 5-6 5M17 22h8' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">Andre Ward <span>/ IT home labs</span></a>
+<nav><a href="../index.html#labs">Labs</a><a href="../index.html#skills">Skills</a><a href="../index.html#downloads">Downloads</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article class="lab">
+<p class="crumb"><a href="../index.html#labs">&larr; All labs</a></p>
+<span class="badge design">Design</span>
+<h1>Windows 11 imaging and deployment</h1>
+<p class="env">Windows 11 25H2 deployment design and Hyper-V sizing review</p>
+<ul class="chips"><li>Hyper-V</li><li>WDS</li><li>WinPE</li><li>DISM</li><li>Sysprep</li><li>unattend.xml</li></ul>
+<p class="actions"><a class="btn" href="../reports/Windows-11-Imaging-and-Deployment.pdf">Read the full report (PDF)</a></p>
+<p>I designed a repeatable build: capture one reference PC, then PXE-boot two blank targets and apply the same image to each.</p>
+<figure><a class="zoom" href="../img/windows-11-imaging-and-deployment-01.png"><img src="../img/windows-11-imaging-and-deployment-01.png" width="1344" height="736" loading="lazy" alt="Deployment server, reference PC and two targets on a private switch"></a><figcaption>Private switch keeps the lab DHCP off the home network.</figcaption></figure>
+<figure><a class="zoom" href="../img/windows-11-imaging-and-deployment-02.png"><img src="../img/windows-11-imaging-and-deployment-02.png" width="1404" height="435" loading="lazy" alt="Deployment flow from PXE boot to desktop"></a><figcaption>PXE boot to first desktop.</figcaption></figure>
+<h2>Safety choices</h2>
+<ul><li>A typed WIPE confirmation before any disk changes, since network boot is first in the boot order.</li><li>A checkpoint right before Sysprep.</li><li>Imaging and local admin passwords kept out of boot.wim and the shared answer file.</li></ul>
+<h2>Capacity on a 16 GB host</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Session</th><th scope="col">VM RAM</th><th scope="col">Left before overhead</th></tr></thead><tbody><tr><td>All four VMs</td><td>16 GB</td><td>0 GB</td></tr>
+<tr><td>Capture</td><td>8 GB</td><td>8 GB</td></tr>
+<tr><td>Restore one target</td><td>8 GB</td><td>8 GB</td></tr>
+<tr><td>Restore both targets</td><td>12 GB</td><td>4 GB</td></tr></tbody></table></div>
+<aside class="limits"><h2>Scope and limits</h2><p>The deployment has not been run. Next: PXE-boot each target on a Hyper-V host and record its hostname and Windows build.</p></aside>
+<nav class="pager"><a href="active-directory.html">&larr; Active Directory and user support</a><a href="azure.html">Azure VM and cost controls &rarr;</a></nav>
+</article>
+</main>
+<footer><div class="wrap">
+<p id="contact" class="contact"></p>
+<p>Lab work documented December 2026. All accounts, hosts and addresses shown are lab or sample data.</p>
+</div></footer>
+<script src="../site.js"></script>
+</body>
+</html>

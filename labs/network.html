@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmented home network | Andre Ward's IT home labs</title>
+<meta name="description" content="A closed port made a bad firewall rule look good. Starting a real listener exposed the gap; after the fix all 16 checks passed.">
+<meta property="og:title" content="Segmented home network | Andre Ward's IT home labs">
+<meta property="og:description" content="A closed port made a bad firewall rule look good. Starting a real listener exposed the gap; after the fix all 16 checks passed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Cpath d='M8 11l6 5-6 5M17 22h8' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">Andre Ward <span>/ IT home labs</span></a>
+<nav><a href="../index.html#labs">Labs</a><a href="../index.html#skills">Skills</a><a href="../index.html#downloads">Downloads</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article class="lab">
+<p class="crumb"><a href="../index.html#labs">&larr; All labs</a></p>
+<span class="badge live">Live lab</span>
+<h1>Segmented home network</h1>
+<p class="env">Linux network namespaces and nftables (virtual network)</p>
+<ul class="chips"><li>Linux</li><li>nftables</li><li>Bash</li><li>VLAN design</li><li>NAT</li><li>tcpdump</li></ul>
+<p class="actions"><a class="btn" href="../reports/Segmented-Home-Network.pdf">Read the full report (PDF)</a></p>
+<p>I split a lab network into Trusted, IoT, Guest and Management zones behind a default-deny firewall, then tested every path between them.</p>
+<h2>The problem worth reading about</h2>
+<p>My port test reported that the Trusted PC was blocked from the guest phone. Ping said otherwise. Nothing was listening on the phone, so the test had counted a <em>refused</em> connection as a <em>firewall</em> block.</p>
+<p>I started a listener on TCP 80 and the result dropped to 15 of 16. The fix was rule order: the Trusted-to-Guest drop had to sit above the broader Trusted allow.</p>
+<pre><code>iifname $TRUSTED oifname $GUEST log prefix "FW-TO-GUEST " counter drop
+iifname $TRUSTED accept</code></pre>
+<figure><a class="zoom" href="../img/segmented-home-network-01.png"><img src="../img/segmented-home-network-01.png" width="1344" height="764" loading="lazy" alt="Network diagram: internet, firewall, managed switch and four zones"></a><figcaption>Zone design with VLAN IDs matched to the third octet.</figcaption></figure>
+<figure><a class="zoom" href="../img/segmented-home-network-05.png"><img src="../img/segmented-home-network-05.png" width="967" height="211" loading="lazy" alt="Terminal output showing 15 passed, 1 failed once a listener was running"></a><figcaption>The false pass exposed. This retest view was reconstructed from the session log.</figcaption></figure>
+<figure><a class="zoom" href="../img/segmented-home-network-07.png"><img src="../img/segmented-home-network-07.png" width="760" height="463" loading="lazy" alt="Terminal output showing 16 passed, 0 failed"></a><figcaption>Final run with the guest listener still active: 7 connections allowed, 9 blocked.</figcaption></figure>
+<h2>Other issues I worked through</h2>
+<div class="scroll"><table><thead><tr><th scope="col">What I saw</th><th scope="col">Cause and fix</th></tr></thead><tbody><tr><td>Kernel rejected VLAN interfaces</td><td>No 802.1Q support in the lab kernel, so each zone got its own bridge and veth link.</td></tr>
+<tr><td>Every test read "blocked"</td><td>ping was not installed and the script hid the error. Installed iputils-ping and netcat.</td></tr>
+<tr><td>Traffic still did not cross zones</td><td>net.ipv4.ip_forward was 0 in the firewall namespace.</td></tr>
+<tr><td>No firewall logs in dmesg</td><td>Used nftables counters and nft monitor trace to follow a blocked packet.</td></tr></tbody></table></div>
+<figure><a class="zoom" href="../img/segmented-home-network-09.png"><img src="../img/segmented-home-network-09.png" width="1111" height="190" loading="lazy" alt="nft trace output showing a camera connection being dropped"></a><figcaption>Tracing one blocked camera-to-PC file share connection to the exact rule.</figcaption></figure>
+<aside class="limits"><h2>Scope and limits</h2><p>The run covered forwarding rules and NAT. Separate bridges did not exercise 802.1Q trunk tagging, and the OPNsense VLAN version of this policy is a paper design.</p></aside>
+<nav class="pager"><a href="azure.html">&larr; Azure VM and cost controls</a><a href="ticketdesk.html">TicketDesk QA &rarr;</a></nav>
+</article>
+</main>
+<footer><div class="wrap">
+<p id="contact" class="contact"></p>
+<p>Lab work documented December 2026. All accounts, hosts and addresses shown are lab or sample data.</p>
+</div></footer>
+<script src="../site.js"></script>
+</body>
+</html>

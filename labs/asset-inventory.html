@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT asset inventory | Andre Ward's IT home labs</title>
+<meta name="description" content="Snipe-IT silently skipped the hardware specs under &quot;Notes&quot;. A fresh import with &quot;Asset Notes&quot; mapped automatically.">
+<meta property="og:title" content="IT asset inventory | Andre Ward's IT home labs">
+<meta property="og:description" content="Snipe-IT silently skipped the hardware specs under &quot;Notes&quot;. A fresh import with &quot;Asset Notes&quot; mapped automatically.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Cpath d='M8 11l6 5-6 5M17 22h8' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">Andre Ward <span>/ IT home labs</span></a>
+<nav><a href="../index.html#labs">Labs</a><a href="../index.html#skills">Skills</a><a href="../index.html#downloads">Downloads</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article class="lab">
+<p class="crumb"><a href="../index.html#labs">&larr; All labs</a></p>
+<span class="badge live">Live lab</span>
+<h1>IT asset inventory</h1>
+<p class="env">Snipe-IT in Docker, one Ubuntu VM and five sample assets</p>
+<ul class="chips"><li>PowerShell</li><li>Ubuntu</li><li>Docker</li><li>Snipe-IT</li><li>MariaDB</li><li>Asset management</li></ul>
+<p class="actions"><a class="btn" href="../reports/IT-Asset-Inventory.pdf">Read the full report (PDF)</a></p>
+<p>I used a PowerShell script to collect hardware and OS details from an Ubuntu VM, exported them to CSV and imported the file into Snipe-IT 8.8.7.</p>
+<pre><code>.\Get-AssetInventory.ps1 -OutFile .\inventory.csv</code></pre>
+<figure><a class="zoom" href="../img/it-asset-inventory-01.png"><img src="../img/it-asset-inventory-01.png" width="1344" height="612" loading="lazy" alt="Diagram of script output flowing through a CSV into Snipe-IT"></a><figcaption>Collection design. Only LINUX01 was collected live; the DC01 and WS01 records are sample rows.</figcaption></figure>
+<h2>Getting it working</h2>
+<div class="scroll"><table><thead><tr><th scope="col">What I saw</th><th scope="col">Cause and fix</th></tr></thead><tbody><tr><td>The script wrote zero rows</td><td>The ip utility was missing. Added a check and a fallback to /sys/class/net.</td></tr>
+<tr><td>VM classified as a desktop</td><td>The hypervisor hid DMI data. Checked the CPU hypervisor flag instead.</td></tr>
+<tr><td>Docker socket error</td><td>The daemon was not running.</td></tr>
+<tr><td>Admin email showed a variable name</td><td>Entered the address manually during setup.</td></tr></tbody></table></div>
+<h2>The import that looked fine</h2>
+<p>Snipe-IT accepted the file, but the specs column was set to "Do Not Import". After mapping it by hand I renamed the column, then tested with <strong>fresh</strong> uploads, because the old upload had saved my manual mapping and could not prove anything.</p>
+<figure><a class="zoom" href="../img/it-asset-inventory-05.png"><img src="../img/it-asset-inventory-05.png" width="912" height="212" loading="lazy" alt="Field mapping with Notes set to Do Not Import"></a><figcaption>Before: the specs would have been dropped.</figcaption></figure>
+<figure><a class="zoom" href="../img/it-asset-inventory-06.png"><img src="../img/it-asset-inventory-06.png" width="912" height="212" loading="lazy" alt="Field mapping with Asset Notes mapped automatically"></a><figcaption>After: the renamed column maps automatically.</figcaption></figure>
+<figure><a class="zoom" href="../img/it-asset-inventory-08.png"><img src="../img/it-asset-inventory-08.png" width="1230" height="665" loading="lazy" alt="Snipe-IT asset list with six records"></a><figcaption>All six records imported as Ready to Deploy.</figcaption></figure>
+<figure><a class="zoom" href="../img/it-asset-inventory-09.png"><img src="../img/it-asset-inventory-09.png" width="1280" height="900" loading="lazy" alt="Snipe-IT record for LAB-LINUX01"></a><figcaption>The collected record, checked against the PowerShell output.</figcaption></figure>
+<aside class="limits"><h2>Scope and limits</h2><p>Five of the six assets are labelled example rows. The setup wizard could not confirm the environment file was protected from outside access; that check is still open. Re-import without duplicates has not been tested yet.</p></aside>
+<nav class="pager"><a href="ticketdesk.html">&larr; TicketDesk QA</a><a href="alert-triage.html">Security monitoring and alert triage &rarr;</a></nav>
+</article>
+</main>
+<footer><div class="wrap">
+<p id="contact" class="contact"></p>
+<p>Lab work documented December 2026. All accounts, hosts and addresses shown are lab or sample data.</p>
+</div></footer>
+<script src="../site.js"></script>
+</body>
+</html>
