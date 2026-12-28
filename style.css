@@ -90,3 +90,7 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 20px 0 32
 .contact a { margin-right: 18px; font-weight: 600; }
 @media (max-width: 600px) { .skill { grid-template-columns: 1fr; } }
 @media print { .top nav, .filters, .pager, .actions { display: none; } }
+.certs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.certs li { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; }
+.certs span { color: var(--muted); font-size: .9rem; }
+.certs a { margin-top: auto; font-weight: 600; }
