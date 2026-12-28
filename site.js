@@ -3,7 +3,7 @@
 const LINKS = {
   Email: "mailto:andreelder17@gmail.com",
   LinkedIn: "",  // e.g. "https://www.linkedin.com/in/your-name"
-  GitHub: ""     // e.g. "https://github.com/your-name"
+  GitHub: "https://github.com/DresHub6"
 };
 
 const contact = document.getElementById("contact");
